@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Welcome / Setup Screen -->
+    <section id="welcome-screen" class="card">
+      <h1 class="title">Online Quiz</h1>
+      <p class="subtitle">Please enter your details and choose a category to begin.</p>
+
+      <form id="user-form" autocomplete="off">
+        <div class="row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div class="row">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="5" max="120" required />
+        </div>
+        <div class="row">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="Prefer not to say">Prefer not to say</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Select category</option>
+            <option value="general">General Knowledge</option>
+            <option value="technology">Technology</option>
+            <option value="science">Science</option>
+            <option value="geography">Geography</option>
+            <option value="history">History</option>
+            <option value="entertainment">Entertainment</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="start-btn" type="submit" class="btn primary">Start Quiz</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-header">
+        <div id="player-info"></div>
+        <div id="progress"></div>
+      </div>
+      <div id="question-area">
+        <h2 id="question-text">Question text</h2>
+        <div id="answers" class="answers"></div>
+      </div>
+
+      <div class="controls">
+        <button id="next-btn" class="btn" disabled>Next</button>
+        <button id="quit-btn" class="btn">Quit</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="card hidden">
+      <h2>Results</h2>
+      <p id="result-text"></p>
+      <div id="result-details" class="details"></div>
+      <div class="actions">
+        <button id="restart-btn" class="btn">Take another quiz</button>
+        <button id="download-btn" class="btn primary">Download Report</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
